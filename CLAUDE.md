@@ -1,4 +1,4 @@
-# FE-LSTM: context for Claude Code
+# FE-LSTM: context for coding agents (Claude Code, Gemini CLI)
 
 ## What this project is
 Reproduction and modernisation of FE-LSTM, from Aymen Danoun's Ph.D. (I2M Bordeaux, 2019-2022).
@@ -143,6 +143,19 @@ Aymen's plan: rebuild the project from stage 1 with microgen, not port the legac
      2026-11-25 (mixed sampling, above). Trained and FE-run 2026-11-27 (Stage 2 notes): next,
      improve the stress network's early increments.
 - Trained weights are not in git; tests use synthetic weights (`fe_lstm/tests/conftest.py`).
+
+## How to resume (any coding agent)
+- `GEMINI.md` is a symlink to this file, so Gemini CLI reads the same context; edit CLAUDE.md only.
+- Start from an up-to-date `main` (`git checkout main && git pull`), then a new branch per task.
+- Read this file and the three stage READMEs first. Work in the `felstm` conda env.
+- Not in git, only on Aymen's Mac (back them up): `database_generation/data/` (gyroid 2D and 3D
+  databases, ~9 h each to regenerate), `training/models/` (trained networks: gyroid_3d is the
+  default unweighted one, gyroid_3d_weighted the increment-weighted one), `fe_lstm/results/`, and
+  the thesis weights in `legacy/fedoo_coupling/weights_scaler_3D/`.
+- Quick checks: `pytest` from the root (86 passed, 6 skipped on 2026-11-28); FE run from `fe_lstm/`:
+  `python scripts/run_fe.py --weights ../training/models/gyroid_3d/weights_scaler_3D`.
+- Open next steps: compare with the thesis figures; analytic Jacobian of the LSTM step; late-reversal
+  accuracy of the stress network (see Port status and Stage 2 notes).
 
 ## Rules
 - **Never modify anything in `legacy/`.** It holds the original PhD scripts and is the reference.
