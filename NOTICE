@@ -1,0 +1,14 @@
+FE-LSTM (TensorFlow)
+Copyright (c) 2026 Aymen Danoun
+
+The code of this repository is distributed under the MIT License (see LICENSE), except:
+
+- legacy/fedoo_coupling/fedoo/ : a copy of the 2022 version of fedoo
+  (https://github.com/3MAH/fedoo), kept unmodified so that the original thesis scripts in
+  legacy/ can run. fedoo is distributed under the GNU General Public License v3.0; this copy
+  remains under GPL-3.0 (https://www.gnu.org/licenses/gpl-3.0.html).
+
+The workflow depends on fedoo, simcoon (https://github.com/3MAH/simcoon) and microgen
+(https://github.com/3MAH/microgen), all distributed under GPL-3.0. They are installed
+separately (see environment.yml) and are not included in this repository, except for the
+legacy copy above.

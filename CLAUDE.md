@@ -101,7 +101,7 @@ Aymen's plan: rebuild the project from stage 1 with microgen, not port the legac
   with it, a separately trained tangent network is not. `network` stays available (thesis).
   Later: analytic Jacobian of the LSTM step (next step 3) to replace finite differences.
 
-## Port status (end of session 2026-11-19, transcript in docs/claude_sessions/)
+## Port status (end of session 2026-11-19)
 - Done: FE coupling, in `fe_lstm/`: `src/fe_lstm/model/numpy_lstm.py` (NumPy LSTM inference,
   tested against Keras 3), `src/fe_lstm/fem/lstm_law.py` (fedoo 1.x law),
   `src/fe_lstm/fem/legacy_nr.py` (2022 Newton criterion), `src/fe_lstm/fem/specimen.py` +
