@@ -5,5 +5,6 @@ from pathlib import Path
 
 STAGE = Path(__file__).resolve().parents[1]
 REPO = STAGE.parent
-# The thesis RVE mesh (small, in git): lets the simulation tests run without microgen.
-LEGACY_MESH = REPO / "legacy/database_generation/octet_surf.msh"
+# The thesis RVE mesh (octet_surf.msh of the original code, small, in git): lets the simulation
+# tests run without microgen.
+LEGACY_MESH = STAGE / "tests/data/octet_surf.msh"

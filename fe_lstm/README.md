@@ -32,9 +32,11 @@ python scripts/run_fe.py --tangent network                # thesis tangent netwo
 python scripts/run_fe.py --state-update legacy            # thesis behaviour (reference only)
 ```
 
-By default the config reads the thesis weights from
-`../legacy/fedoo_coupling/weights_scaler_3D` (not in git). Point `weights_dir` to
-`../training/models/weights_scaler_3D` once stage 2 has produced new networks.
+By default the config reads the networks trained by stage 2 with
+`../training/configs/training_gyroid_3d.yaml` (`../training/models/gyroid_3d/weights_scaler_3D`,
+not in git). The original thesis networks are not distributed; if you have them, put them in
+`models/thesis/weights_scaler_3D` and pass `--weights models/thesis/weights_scaler_3D`.
+The specimen mesh of the thesis is in `meshes/`.
 
 ## Porting notes (fedoo 2022 -> fedoo 1.1)
 

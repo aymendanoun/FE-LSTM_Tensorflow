@@ -12,11 +12,12 @@ recurrent neural network trained on micro-simulations predicts the history-depen
 solver Fedoo, it made multiscale simulations **up to 99% faster**, so HPC-scale computations could
 run on a standard desktop. The thesis received the **CSMA PhD Thesis Award 2022**.
 
-<!-- Thesis: add title and link (theses.fr / HAL) -->
+Thesis: [theses.fr/2022BORD0293](https://theses.fr/2022BORD0293)
 
 This repository rebuilds the whole workflow on the current scientific Python stack (TensorFlow /
 Keras 3, fedoo 1.x, simcoon 2.x, microgen), with configs, tests and documentation for every stage.
-The original PhD scripts are kept unmodified in [`legacy/`](legacy/) as the reference.
+The original PhD scripts are kept at the git tag [`thesis-code`](https://github.com/aymendanoun/FE-LSTM_Tensorflow/tree/thesis-code/legacy); the `legacy/...` paths mentioned in
+docstrings and stage READMEs refer to them.
 
 ![FE-LSTM: von Mises stress in a specimen with holes, computed with the LSTM constitutive law](docs/figures/fe_von_mises.png)
 
@@ -103,9 +104,8 @@ Deliberate changes from the thesis are listed in each stage's README.
 
 The code of this repository is under the MIT license, see [LICENSE](LICENSE). It relies on
 [fedoo](https://github.com/3MAH/fedoo), [simcoon](https://github.com/3MAH/simcoon) and
-[microgen](https://github.com/3MAH/microgen), which are GPL-3.0. [`legacy/fedoo_coupling/fedoo/`](legacy/fedoo_coupling/fedoo/)
-is a copy of the 2022 version of fedoo kept to run the thesis scripts: it remains under GPL-3.0
-(see [NOTICE](NOTICE)).
+[microgen](https://github.com/3MAH/microgen), which are GPL-3.0 and installed separately (see
+[NOTICE](NOTICE)).
 
 ## Acknowledgements
 

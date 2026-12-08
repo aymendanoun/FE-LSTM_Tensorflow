@@ -18,7 +18,7 @@ Each folder has its own `src/<package>/`, `scripts/`, `configs/`, `tests/`, `ref
    weights in `models/weights_scaler_3D/` (thesis export format + `architecture.json`).
    Implemented 2026-11-25 (see Stage 2 notes).
 3. `fe_lstm/` (package `fe_lstm`): the LSTMs as fedoo 1.x constitutive law. Ported and working.
-Paths in each stage's configs are relative to that stage folder (e.g. `../legacy/...`).
+Paths in each stage's configs are relative to that stage folder (e.g. `../training/models/...`).
 Root `pytest.ini` runs the three test folders; test file and helper module names must be unique
 across stages (never `from conftest import` in a new stage: use a uniquely named helper module).
 
@@ -131,7 +131,7 @@ Aymen's plan: rebuild the project from stage 1 with microgen, not port the legac
   same softening trends). It is smoother and ~5-20% lower than the exact step derivative
   (median rel. Frobenius diff 0.11-0.26, up to 0.87 late in biaxial), but predicts the
   stress net's increments along a path better than the step derivative does.
-- Weights: `legacy/fedoo_coupling/weights_scaler_3D/{weights_scaler_stress,weights_scaler_Lt}/`
+- Thesis weights: `fe_lstm/models/thesis/weights_scaler_3D/{weights_scaler_stress,weights_scaler_Lt}/`
   on Aymen's Mac only (*.npz ignored by git).
 - Next steps:
   1. (done 2026-11-20, see above.) Open question: why legacy mode converged in 2022 (old
@@ -151,14 +151,18 @@ Aymen's plan: rebuild the project from stage 1 with microgen, not port the legac
 - Not in git, only on Aymen's Mac (back them up): `database_generation/data/` (gyroid 2D and 3D
   databases, ~9 h each to regenerate), `training/models/` (trained networks: gyroid_3d is the
   default unweighted one, gyroid_3d_weighted the increment-weighted one), `fe_lstm/results/`, and
-  the thesis weights in `legacy/fedoo_coupling/weights_scaler_3D/`.
+  the thesis weights in `fe_lstm/models/thesis/weights_scaler_3D/`.
 - Quick checks: `pytest` from the root (86 passed, 6 skipped on 2026-11-28); FE run from `fe_lstm/`:
   `python scripts/run_fe.py --weights ../training/models/gyroid_3d/weights_scaler_3D`.
 - Open next steps: compare with the thesis figures; analytic Jacobian of the LSTM step; late-reversal
   accuracy of the stress network (see Port status and Stage 2 notes).
 
 ## Rules
-- **Never modify anything in `legacy/`.** It holds the original PhD scripts and is the reference.
+- **`legacy/` was removed on 2026-12-08** (Aymen's decision). The original PhD scripts are at the git
+  tag `thesis-code` (`git show thesis-code:legacy/<path>`): read them there, never restore them.
+  Moved out first: thesis RVE mesh -> `database_generation/tests/data/octet_surf.msh`, specimen mesh
+  -> `fe_lstm/meshes/`, thesis weights (local only) -> `fe_lstm/models/thesis/weights_scaler_3D/`.
+  `legacy/...` paths in docstrings refer to that tag.
 - Put code in the stage folder it belongs to (`<stage>/src/<package>/`), keeping stages
   self-contained. Keep the scientific behaviour identical to the thesis (same architecture,
   scaling, loading paths) unless asked otherwise, and note every deliberate change.
@@ -173,7 +177,7 @@ Aymen's plan: rebuild the project from stage 1 with microgen, not port the legac
 
 ## Environments
 - `felstm` (`environment.yml`): latest fedoo (1.x), simcoon (2.x), TensorFlow 2.21 (Keras 3), Python 3.12
-- `felstm-legacy` (`environment-legacy.yml`): versions pinned to the PhD period, used to run `legacy/`
+- `felstm-legacy` / `environment-legacy.yml` were removed with `legacy/` (available at tag `thesis-code`)
 - Fedoo and Simcoon come from the `set3mah` conda channel; TensorFlow from pip.
 - Machine: macOS, Apple Silicon. TensorFlow runs on the CPU.
 
