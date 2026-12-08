@@ -1,0 +1,28 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}   # login shell, so the conda environment is active
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          environment-file: environment.yml
+          activate-environment: felstm
+      - name: Install the three stages
+        run: pip install -e database_generation -e training -e fe_lstm
+      - name: Run the tests
+        env:
+          OMP_NUM_THREADS: "1"
+          MPLBACKEND: Agg
+        run: pytest -q

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "FE-LSTM (TensorFlow): LSTM networks as data-driven constitutive laws for multiscale finite element simulations"
+authors:
+  - family-names: Danoun
+    given-names: Aymen
+repository-code: "https://github.com/aymendanoun/FE-LSTM_Tensorflow"
+license: MIT
+keywords:
+  - LSTM
+  - finite element method
+  - multiscale modeling
+  - constitutive modeling
+  - architected materials
+  - TensorFlow

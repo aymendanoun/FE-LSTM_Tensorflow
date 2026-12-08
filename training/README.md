@@ -10,7 +10,7 @@ false`): fe_lstm uses the finite-difference tangent of the stress network, which
 with the stress and gives the same converged FE solution. Train the tangent network with
 `--networks stress tangent` (or `enabled: true`) to run fe_lstm with `--tangent network`.
 
-Port of `../legacy/training/LSTM_model_Training_*.py` and `LSTM_model_Get_weights_scaler_*.py`
+Port of the thesis scripts `legacy/training/LSTM_model_Training_*.py` (git tag `thesis-code`) and `LSTM_model_Get_weights_scaler_*.py`
 to Keras 3 / pandas 2, with every setting in a config file.
 
 ## Layout

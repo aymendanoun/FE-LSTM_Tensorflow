@@ -14,8 +14,10 @@ dependencies:
   - pyyaml
   - pytest
   - jupyterlab
-  - set3mah::simcoon
-  - set3mah::fedoo
+  # Pinned: the regression references of the stages were generated with these versions
+  # (newer ones change the plastic micro-simulation stresses by ~0.1%).
+  - set3mah::simcoon=2.5.1
+  - set3mah::fedoo=1.1.0
   - pip
   - pip:
       - tensorflow

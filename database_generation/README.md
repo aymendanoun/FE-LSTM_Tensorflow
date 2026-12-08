@@ -4,7 +4,7 @@ Builds the octet-truss RVE with [microgen](https://github.com/3MAH/microgen), th
 strain-driven periodic micro-simulations (fedoo 1.x + simcoon EPICP) along random strain paths.
 The output is the database of strain, stress and tangent histories used by `../training`.
 
-This replaces the legacy scripts (`../legacy/database_generation/`), which relied on the old fedoo
+This replaces the thesis scripts (`legacy/database_generation/` at the git tag `thesis-code`), which relied on the old fedoo
 `Homogen.GetResultsUnitCell` (code in `../legacy/fedoo_coupling/fedoo/libHomogen/Homog_path.py`).
 The procedure is the same: same RVE, material, loading paths, solver tolerance and recorded
 quantities.

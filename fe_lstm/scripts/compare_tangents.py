@@ -8,7 +8,7 @@ Both LSTMs are run side by side along the same strain paths. At each step:
 
 Usage::
 
-    python scripts/compare_tangents.py [--weights ../legacy/fedoo_coupling/weights_scaler_3D]
+    python scripts/compare_tangents.py [--weights models/thesis/weights_scaler_3D]
         [--out results/tangent_comparison]
 """
 
@@ -143,7 +143,7 @@ def plot(results, out: Path):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--weights", default=STAGE / "../legacy/fedoo_coupling/weights_scaler_3D")
+    p.add_argument("--weights", default=STAGE / "models/thesis/weights_scaler_3D")
     p.add_argument("--out", default=STAGE / "results/tangent_comparison")
     p.add_argument("--fd-step", type=float, default=1e-6)
     args = p.parse_args()
