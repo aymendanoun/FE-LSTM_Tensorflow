@@ -16,8 +16,6 @@ Thesis: [theses.fr/2022BORD0293](https://theses.fr/2022BORD0293)
 
 This repository rebuilds the whole workflow on the current scientific Python stack (TensorFlow /
 Keras 3, fedoo 1.x, simcoon 2.x, microgen), with configs, tests and documentation for every stage.
-The original PhD scripts are kept at the git tag [`thesis-code`](https://github.com/aymendanoun/FE-LSTM_Tensorflow/tree/thesis-code/legacy); the `legacy/...` paths mentioned in
-docstrings and stage READMEs refer to them.
 
 ![FE-LSTM: von Mises stress in a specimen with holes, computed with the LSTM constitutive law](docs/figures/fe_von_mises.png)
 
