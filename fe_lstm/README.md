@@ -4,7 +4,7 @@ Uses the trained LSTMs as the constitutive law of a fedoo 1.x finite element sim
 stress network gives the stress at each Gauss point, and a finite-difference derivative of the
 stress network (default) or the thesis tangent network gives the stiffness for Newton-Raphson.
 
-**Status:** ported to fedoo 1.1 and run with the thesis weights (see `../CLAUDE.md`).
+**Status:** ported to fedoo 1.1 and run with the thesis weights (see `../docs/PROJECT_NOTES.md`).
 
 ## Layout
 

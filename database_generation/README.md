@@ -102,7 +102,7 @@ Strategy for a reliable network from only 1000 paths:
 
 Not changed: 2 segments x 50 increments (training sequence of 100 steps), the RVE, the material.
 Possible next improvements: more segments per path (cyclic loading) and varying increment
-sizes (the FE-LSTM is mildly step-size dependent, see `../CLAUDE.md`).
+sizes (the FE-LSTM is mildly step-size dependent, see `../docs/PROJECT_NOTES.md`).
 
 **Micro-simulation** (`rve.py`): periodic boundary conditions with the macroscopic strain as
 global unknowns (`fd.constraint.PeriodicBC("small_strain")`, engineering shear), the node nearest
